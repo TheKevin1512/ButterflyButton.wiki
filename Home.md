@@ -1,21 +1,73 @@
 # ButterflyButton
-## Get started
+### Get started
 ![Closed state](http://i.imgur.com/KIpct1P.png)![Open state](http://i.imgur.com/frgiSuY.png)
 
-### Example of usage in XML
-Define the butterflybutton namespace and you are ready to go!
+## Example of usage in XML
+Define the butterflybutton namespace ...
 
-![XML](http://i.imgur.com/wSaGcUh.png)
+`xmlns:butterflybutton="http://schemas.android.com/apk/res-auto"`
 
-### Add up to 8 funky options to choose from!
-![Add options!](http://i.imgur.com/vuwkkiZ.png)
+And you are ready to go!
+```
+<dom.butterflybutton.view.ButterflyButton
+        android:id="@+id/btnDOM"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        butterflybutton:relativeX="0.5"
+        butterflybutton:relativeY="0.5"
+        butterflybutton:buttonIcon="@drawable/ic_favorite_white_24dp"
+        butterflybutton:bubbleColor="@color/colorPrimary"
+        butterflybutton:buttonColor="@color/colorPrimaryDark"
+        butterflybutton:selectColor="@color/colorPrimaryDark" />
+```
 
-### Setup your listener 
-![Setup listener](http://i.imgur.com/2W172kJ.png)
+## Add up to 8 funky options to choose from!
+```
+private ButterflyButton button;
 
-### Automatically close on selecting? Super easy
-![Close on select](http://i.imgur.com/zLTSr27.png)
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        this.button = (ButterflyButton) findViewById(R.id.btnDOM);
+        
+        this.button.addOption(R.drawable.happy,     ButterflyButton.NORTH);
+        this.button.addOption(R.drawable.neutral,   ButterflyButton.WEST);
+        this.button.addOption(R.drawable.sad,       ButterflyButton.SOUTH);
+        ...
+    }
+```
+## Setup your listener 
+```
+private ButterflyButton button;
 
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        this.button = (ButterflyButton) findViewById(R.id.btnDOM);
+
+        this.button.setOnOptionSelectedListener(new ButterflyButton.OnOptionSelectedListener() {
+            @Override
+            public void onOptionSelected(int position, Bitmap icon) {
+                ...
+            }
+        });
+    }
+```
+## Automatically close on selecting? Super easy
+```
+private ButterflyButton button;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        this.button = (ButterflyButton) findViewById(R.id.btnDOM);
+
+        this.button.setCloseOnSelect(true);
+    }
+```
 ## Gradle dependency
 Add the following line in your **project** gradle:
 `
