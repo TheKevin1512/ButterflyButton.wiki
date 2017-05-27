@@ -1,6 +1,14 @@
 # ButterflyButton
+
+1. Example of usage in xml
+2. Add options
+3. Setup a listener
+4. Automatically close
+5. Gradle dependency
+
 ### Get started
 ![Closed state](http://i.imgur.com/KIpct1P.png)![Open state](http://i.imgur.com/frgiSuY.png)
+
 
 ## Example of usage in XML
 Define the butterflybutton namespace ...
@@ -22,6 +30,7 @@ And you are ready to go!
 ```
 
 ## Add up to 8 funky options to choose from!
+
 ```
 private ButterflyButton button;
 
@@ -37,6 +46,7 @@ private ButterflyButton button;
         ...
     }
 ```
+
 ## Setup your listener 
 ```
 private ButterflyButton button;
@@ -55,7 +65,9 @@ private ButterflyButton button;
         });
     }
 ```
+
 ## Automatically close on selecting? Super easy
+
 ```
 private ButterflyButton button;
 
@@ -68,6 +80,7 @@ private ButterflyButton button;
         this.button.setCloseOnSelect(true);
     }
 ```
+
 ## Gradle dependency
 Add the following line in your **project** gradle:
 `
